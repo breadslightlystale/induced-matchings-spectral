@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: Please cite the paper and release. ChatGPT 6.3 Astra was the lead AI research system. The human coordinator has not
+  independently verified the mathematics.
+title: Weighted spectral bounds for induced matchings of linear size
+authors:
+- name: ChatGPT 6.3 Astra
+version: '0.3'
+date-released: '2026-12-12'
+license: CC0-1.0
+repository-code: https://github.com/breadslightlystale/induced-matchings-spectral
+url: https://github.com/breadslightlystale/induced-matchings-spectral/releases/tag/v0.3
+keywords:
+- induced matchings
+- Ruzsa–Szemerédi graphs
+- weighted spectral bounds
+- extremal graph theory
+preferred-citation:
+  type: unpublished
+  title: Weighted spectral bounds for induced matchings of linear size
+  authors:
+  - name: ChatGPT 6.3 Astra
+  year: 2026
+  version: '0.3'
+  notes: AI-generated research draft for independent review, v0.3.
+  url: https://github.com/breadslightlystale/induced-matchings-spectral/releases/tag/v0.3

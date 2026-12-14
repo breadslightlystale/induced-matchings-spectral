@@ -1,0 +1,574 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,hyperref}
+\definecolor{sea}{HTML}{006359}
+\definecolor{navy}{HTML}{162D48}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Weighted spectral bounds for induced matchings of linear size},pdfauthor={Independent research project (AI-generated draft)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}EXTREMAL GRAPH THEORY}
+\fancyhead[R]{\sffamily\small\color{navy}Weighted spectral bounds\quad /\quad 13 December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}AI-generated draft\quad /\quad v0.3\quad /\quad Independent review requested}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcounter{sectionbookmark}
+\newcommand{\sect}[1]{\par\stepcounter{sectionbookmark}\phantomsection\pdfbookmark[1]{#1}{sec.\arabic{sectionbookmark}}\par\vspace{3pt}{\Large\bfseries\sffamily\color{navy}#1\par}\vspace{2pt}}
+\newcommand{\page}[1]{\newpage\sect{#1}}
+\newcommand{\step}[1]{\par\textbf{\color{sea}#1}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\qedend}{\hfill$\square$}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\hypersetup{pdfsubject={CC0 1.0 Universal - https://creativecommons.org/publicdomain/zero/1.0/},pdfkeywords={induced matchings, CC0-1.0}}
+\begin{document}
+{\fontsize{21}{25}\selectfont\sffamily\bfseries\color{navy}Weighted spectral bounds for induced\\matchings of linear size\par}
+{\large\sffamily\color{sea}Ruzsa--Szemer\'edi graphs below the quarter threshold\par}
+\vspace{6pt}
+
+Let $G$ be a finite simple graph on $n\ge1$ vertices. Colour its edges with $t\ge 1$ colours so that each colour class is an induced matching. Within a class, the edges are disjoint and their endpoints span exactly those edges. We allow unequal sizes and unused colours. Write $r=|E(G)|/t$ for the average size. Logarithms are natural.
+
+\step{Theorem A.}
+For these graphs we have
+\[
+          \boxed{\qquad r\ge 0.24n\quad\Longrightarrow\quad
+                      t=O\!\left(\frac{n}{(\ln n)^{3.1}}\right).\qquad}
+\]
+The same argument gives logarithmic powers $1.25$, $2.23$, $8.5$ and $50$ at mean sizes at least $0.22n$, $0.235n$, $0.2475n$ and $0.24975n$, respectively. For any fixed $c>1/6$, $r\ge cn$ gives $t=O_c(n/\ln n)$.
+
+\step{Theorem B.}
+For every $0<\eps<1/4$ and every sufficiently small fixed $\eta>0$,
+\[
+     r\ge (1-\eta)n/4
+       \quad\Longrightarrow\quad
+     t=O_{\eta,\eps}\!\left(\frac{n}{(\ln n)^{a}}\right),
+        \qquad a=\frac{1/4-\eps}{\eta\ln(1/\eta)}.
+\]
+There is also a uniform estimate. Along any sequence with $t\to\infty$, $\eta\to0^+$, $\eta\ln t\to\infty$ and $r\ge(1-\eta)n/4$,
+\[
+   \boxed{\quad \ln(n/t)\ \ge\
+    (1/4-o(1))\,\frac{\ln(2\eta\ln t)}{\eta\ln(1/\eta)}.\quad}        \tag{1}
+\]
+
+\step{Theorem C.}
+For all sufficiently large $n$ and all sufficiently small $\eta>0$ simultaneously, $r\ge (1-\eta)n/4$ implies
+\[
+       t\le\max\left\{5\ln n,\ n/(\ln n)^{0.155/(\eta\ln(1/\eta))}\right\}.
+\]
+Section 11 gives the more precise constant.
+
+\step{Context.}
+For equal matching sizes, Fox, Huang and Sudakov [1, Theorems 1.4--1.5] proved $O(n/\ln n)$ at $0.24n$ and obtained an extra factor of $2^{\Omega(\log^* n)}$ in the denominator much closer to $n/4$. They also treated nearly regular graphs above $n/6$. Their fixed-fraction question motivates this work. A bound $O(n^{1-\delta})$ for some $\delta>0$ at $0.24n$ remains beyond these arguments.
+
+\step{Status.}
+ChatGPT 6.3 Astra carried out the research and writing. This independent draft awaits specialist review. Section 6 and the appendix give rational checks of the powers in Theorem A. Theorem B uses the two spectral lemmas analytically. Theorem C combines them with an entropy estimate.
+
+\page{1. A matrix that retains the original colours}
+Let $A$ be the adjacency matrix and let $h_i(x)$ indicate that vertex $x$ meets colour $i$. Write $g_x=\sum_i h_i(x)$ for its degree. The incident colour sets at adjacent vertices $x,y$ have exactly one common element, the colour of $xy$. A second common colour would violate inducedness. Write
+\[
+             d_{xy}=\frac{t+1-g_x-g_y}{t}\qquad (xy\in E(G)).
+\]
+This is the fraction of colours missing at both endpoints. For a uniformly chosen oriented edge the second moment of degrees gives, with $q=2r/n$,
+\[
+     \E d_{xy}=1+\frac1t-\frac{\sum_x g_x^2}{t|E(G)|}
+                    \le 1+\frac1t-2q .
+\]
+We need this estimate only when $G$ has edges.
+
+\step{The matrix.}
+For $\beta\ge1$, define a nonnegative symmetric matrix supported on the edges by
+\[
+         W_{xy}=\frac{2\sqrt{e\beta}}{t}\exp(-\beta d_{xy})
+                     \quad (xy\in E(G)),                              \tag{2}
+\]
+where $e=\exp(1)$. Norms of matrices are Euclidean operator norms unless marked otherwise. On every vertex subset $S$ we use the principal matrix $B=W[S,S]$. All degrees, defects $d_{xy}$ and indicators $h_i$ retain their original values. Thus a second restriction is a principal matrix of the same $W$ even if it contains no edge of some colours.
+
+\step{The full graph.}
+If $r\ge(1-\eta)n/4$ with $0<\eta\le1/2$, choose $\beta=1/(2\eta)$. Testing $W$ on the normalised constant vector and applying Jensen's inequality gives
+\[
+ \|W\|\ge 2\sqrt{e\beta}\, q\exp[-\beta(\eta+1/t)].
+\]
+Since $q\ge(1-\eta)/2$, we obtain
+\[
+                  \|W\|^2\ge
+       \frac{(1-\eta)^2}{2\eta}\exp[-1/(\eta t)].                       \tag{3}
+\]
+
+\step{Plan.}
+We will lower bound the size of any principal matrix whose squared norm exceeds a given threshold. A large norm forces many negative eigenvalues of large magnitude. The bounds already proved at smaller thresholds will control how quickly the squared Frobenius norms of the normalised matrix powers decay.
+
+\page{2. What survives a restriction}
+Fix a vertex set $S$ of size $N$ with $B\ne0$. Put $\rho=\|B\|$. Take a nonnegative unit vector $z$ with $Bz=\rho z$, which exists by symmetry and nonnegativity. Put
+\[
+  P=\frac{z^TA[S,S]z}{t},\qquad
+  D=\sum_{x,y\in S:\,xy\in E(G)}
+                 \frac{z_x B_{xy} z_y}{\rho}\,d_{xy}.
+\]
+The weights in the ordered sum define a probability measure $\nu$. Undoing the factor in (2) and using Jensen's inequality gives
+\[
+ P=\frac{\rho}{2\sqrt{e\beta}}\,\E_\nu e^{\beta d_{xy}}
+                 \ge\frac{\rho}{2\sqrt{e\beta}} e^{\beta D}.
+\]
+Using $e^a\ge ea$ at $a=2\beta D$, and $D\ge0$, we have
+\[
+       P^2\ge\frac{\rho^2}{4e\beta},\qquad 2P^2\ge \rho^2 D.             \tag{4}
+\]
+These two estimates link the unweighted quadratic form to the average defect on every restriction.
+
+\step{Signed vectors.}
+Set $x_i(y)=z_y(2h_i(y)-1)$ for $y\in S$. Each $x_i$ is a unit vector. The signs agree across an edge on a fraction $d_{xy}+1/t$ of the colours. Hence
+\[
+             -\frac1t\sum_i x_i^TBx_i/\rho=1-2D-2/t.                 \tag{5}
+\]
+
+\step{A bound for any grouping.}
+Partition the colours into $M$ nonempty classes. In a class $C$ of size $c$, let $x_C$ be the mean of its vectors and $H_y=\sum_{i\in C}h_i(y)$. Let $A_C$ be the unweighted adjacency matrix of the edges in $S$ of colours in $C$, and put $P_C=z^TA_Cz/c$. Its degree at $y$ is at most $H_y$. On each of its edges $xy$ we have $H_x+H_y\le c+1$. Thus the row sum of $A_C^2$ at $y$ is at most $H_y(c+1-H_y)$. By Cauchy--Schwarz and $2z_x z_y\le z_x^2+z_y^2$,
+\[
+        c^2P_C^2\le z^TA_C^2z\le\sum_y z_y^2 H_y(c+1-H_y).
+\]
+Expanding $\|x_C\|^2=\sum_y z_y^2(2H_y/c-1)^2$ gives $\|x_C\|^2\le 1-4P_C^2+4/c$. As $\sum_C cP_C/t=P$, it follows that
+\[
+                  \sum_C(c/t)\|x_C\|^2\le1-4P^2+4M/t.                \tag{6}
+\]
+
+\page{3. The number of large negative eigenvalues}
+Write $L=\ln t$. In what follows, $v$ denotes a threshold for the \emph{squared} operator norm.
+
+\step{Lemma 1.}
+Fix $0<\tau\le1$. For $t$ sufficiently large in terms of $\tau$, suppose $1\le\beta\le L$ and
+\[
+       \rho^2\ge v>1+\tau,\qquad
+       \alpha=1-(1+\tau)/v.
+\]
+Let $R$ be the number of eigenvalues of $B$ at most $-\alpha\rho$, with multiplicity. Then
+\[
+                        R\gg_\tau \frac{L}{\ln(2+\beta/v)}.           \tag{7}
+\]
+
+\step{Proof.}
+Let $\Pi$ project orthogonally onto their span. For $0<\delta<1$ the unit ball of its range can be covered by at most $K=(1+4/\delta)^R$ balls of radius $\delta/2$. A maximal $\delta/2$-separated set gives a cover, and the disjoint open balls of radius $\delta/4$ around its points fit in the ball of radius $1+\delta/4$.
+
+Group the $\Pi x_i$ by a covering ball containing them, breaking ties arbitrarily. Within each class every vector is within $\delta$ of its mean $\Pi x_C$. Using the variance identity and (6) gives
+\[
+    \frac1t\sum_i\|\Pi x_i\|^2
+          \le\sum_C(c/t)\|\Pi x_C\|^2+\delta^2
+          \le1-4P^2+4K/t+\delta^2.
+\]
+The eigenvalues of $-B/\rho$ are at most one on the range of $\Pi$ and at most $\alpha$ on its orthogonal complement. Comparing with (5) yields
+\[
+ 4P^2(1-\alpha)-2D
+      \le 2/t+(1-\alpha)(4K/t+\delta^2).                              \tag{8}
+\]
+By (4) the left side is at least $4P^2\tau/v\ge\tau/(e\beta)$. Take
+\[
+          \delta^2=\min\left\{\frac14,\frac{\tau v}{4e\beta(1+\tau)}\right\}.
+\]
+Then $(1-\alpha)\delta^2\le\tau/(4e\beta)$. If $K\le\sqrt t$, the remaining terms are at most $2/t+4/\sqrt t=o(1/\beta)$ since $\beta\le L$. Hence for all sufficiently large $t$ depending only on $\tau$, (8) rules out $K\le\sqrt t$. Thus $R\ln(1+4/\delta)>L/2$, which gives (7) since $\ln(1+4/\delta)\ll_\tau\ln(2+\beta/v)$.\qedend
+
+\page{4. Bounding powers by sampling coordinates}
+For $k\ge1$ let
+\[
+    Q=B/\rho,\qquad H_k=\frac tN\|Q^k\|_{\mathrm F}^2,
+\]
+where the squared Frobenius norm sums the squares of all entries.
+
+\step{Lemma 2.}
+Suppose $\rho^2\ge v>1$. For $\alpha,R$ as in Lemma 1 we have
+\[
+       H_1\le\frac{4e\beta}{v},\qquad R\alpha^{2k}\le (N/t)H_k.        \tag{9}
+\]
+If every principal submatrix on at most $s$ vertices has squared norm at most $w<v$, where $s\ge4$ is real, then
+\[
+                   H_{k+1}\le(w/v)H_k+8t/s.                         \tag{10}
+\]
+
+\step{Proof.}
+Each row of $B$ has at most $t$ nonzero entries, each at most $2\sqrt{e\beta}/t$. The second estimate in (9) counts the contribution of the specified eigenvalues to $\operatorname{tr}(Q^{2k})$.
+
+Write $b=\sqrt{w/v}$ and $m=\lfloor s/2\rfloor\ge s/4$. For a nonnegative column $x=Q^k e_j$, put $y=Qx$. For zero inputs use zero samples. Otherwise sample $m$ coordinates independently with probabilities $x_\ell/\|x\|_1$. Let $X$ be their count vector multiplied by $\|x\|_1/m$. Define $Y$ independently from $y$ by the same rule. Then $\E X=x$, $\E Y=y$ and
+\[
+ \E\|X\|^2=(1-1/m)\|x\|^2+\|x\|_1^2/m,
+\]
+by separating equal and distinct sample positions. The same formula holds for $Y$. The two supports together have size at most $s$, giving
+\[
+ 2\|y\|^2=2\E Y^T QX\le2b\E(\|X\|\|Y\|)
+                  \le b^2\E\|X\|^2+\E\|Y\|^2 .
+\]
+Rearranging gives $(1+1/m)\|y\|^2\le b^2(1-1/m)\|x\|^2+(b^2\|x\|_1^2+\|y\|_1^2)/m$. Drop the extra term on the left and replace $1-1/m$ by one.
+By symmetry and nonnegativity, $\sum_j\|Q^k e_j\|_1^2=\|Q^k\ind\|^2\le N$, also for $k+1$. Sum over $j$ and multiply by $t/N$ to obtain (10).\qedend
+
+\step{Why sample?}
+An additive error of order $t/s$ in the squared norm is useful when consecutive thresholds have ratio close to one. Section 8 keeps the accumulated errors uniform as the number of thresholds grows.
+
+\page{5. A recurrence for the logarithmic power}
+Fix $\beta\ge1$. Say that $v$ admits $a$ if there are constants $c>0$ and $t_0$ such that, for every $t\ge t_0$, every graph as above and every principal matrix of (2),
+\[
+                    \rho^2\ge v\quad\Longrightarrow\quad
+                           N\ge c\,t L^a.
+\]
+For fixed $\beta$, the constants can depend on $v$ and $a$. Every fixed $v>1$ admits $1$. Indeed, choose $0<\tau<\min(1,v-1)$ and use (7) and (9) with $k=1$.
+
+\step{Lemma 3.}
+Suppose $1<v_1<\cdots<v_m<v$, $0=a_0<a_1<\cdots<a_m$, and $v_i$ admits $a_i$ for each $i$. Put $\Gamma(v)=2\ln(v/(v-1))$ and $x_+=\max(x,0)$. Then $v$ admits every positive power strictly below
+\[
+       \mathcal T(v)=1+\sum_{i=1}^{m}(a_i-a_{i-1})
+                  \left(1-\frac{\Gamma(v)}{\ln(v/v_i)}\right)_+.       \tag{11}
+\]
+
+\step{Proof.}
+Drop the final terms with zero positive part, retaining a prefix of length $h$. If $h=0$ the assertion follows from the base case. Otherwise choose a fixed small $\tau>0$ so that $\alpha=1-(1+\tau)/v>0$, $\tau\le1$, and the desired strict inequality still holds on the prefix with $\Gamma_\tau(v)=-2\ln\alpha$ in place of $\Gamma(v)$ and no positive parts. This is possible by continuity.
+
+For $\rho^2\ge v$, all principal matrices on at most $s_i=c_i tL^{a_i}$ vertices have squared norm at most $v_i$, where $c_i$ is half the constant furnished for $v_i$. Start at $k=1$. For $i=1,\ldots,h$ use (10) with $w=v_i$ and $s=s_i$ for
+\[
+       m_i=\left\lceil\frac{(a_i-a_{i-1})\ln L}{\ln(v/v_i)}\right\rceil
+\]
+successive steps. This multiplies the initial value of the stage by at most $L^{-(a_i-a_{i-1})}$ and adds at most $8L^{-a_i}/(c_i(1-v_i/v))$. Thus $H_k\ll L^{-a_h}$ at $k=1+\sum_{i\le h}m_i$. By (7) and (9),
+\[
+ \frac Nt\gg L^{1+a_h}\alpha^{2k}
+ \gg L^{\,1+a_h-\Gamma_\tau(v)\sum_{i\le h}(a_i-a_{i-1})/\ln(v/v_i)} .
+\]
+There are only finitely many rounding errors, proving the lemma.\qedend
+
+\page{6. The fixed fraction calculation}
+At $\eta=1/25$ take $\beta=25/2$. The right side of (3) tends to $288/25=11.52$. We can therefore use the threshold $11.50$. Starting from $v_1=1.01$ with $a_1=1$, use (11) with all preceding rows at each new threshold. The last column gives certified lower bounds rounded down to four places.
+\begin{center}
+\renewcommand{\arraystretch}{1.04}
+\small
+\begin{tabular}{rrr@{\hspace{18pt}}|@{\hspace{18pt}}rrr}
+\hline
+$v$ & $a$ & $\mathcal T(v)$ & $v$ & $a$ & $\mathcal T(v)$\\ \hline
+1.01 & 1.000 & base   &  7.50 & 2.289 & 2.2942\\
+3.00 & 1.250 & 1.2551 &  8.00 & 2.385 & 2.3908\\
+3.50 & 1.453 & 1.4585 &  8.50 & 2.483 & 2.4885\\
+4.00 & 1.576 & 1.5819 &  9.00 & 2.579 & 2.5845\\
+4.50 & 1.658 & 1.6635 &  9.50 & 2.672 & 2.6775\\
+5.00 & 1.747 & 1.7525 & 10.00 & 2.763 & 2.7681\\
+5.50 & 1.865 & 1.8704 & 10.50 & 2.852 & 2.8575\\
+6.00 & 1.986 & 1.9918 & 11.00 & 2.941 & 2.9464\\
+6.50 & 2.096 & 2.1018 & \textbf{11.50} & \textbf{3.000} & \textbf{3.0344}\\
+7.00 & 2.194 & 2.1999 & & & \\ \hline
+\end{tabular}
+\end{center}
+
+\step{Rational certificate.}
+For rational $x>1$, put $z=(x-1)/(x+1)$ and
+\[
+       S(x)=2\sum_{j=0}^{31}\frac{z^{2j+1}}{2j+1},\qquad
+       E(x)=\frac{2z^{65}}{65(1-z^2)} .
+\]
+The series for $\ln((1+z)/(1-z))$ gives $S(x)\le\ln x\le S(x)+E(x)$ by bounding the tail geometrically. In (11) use $2(S+E)(v/(v-1))$ in the numerator and $S(v/v_i)$ in each denominator. The positive parts preserve the direction of the bound. The included \texttt{certificate.py} implements exactly these rational operations. Each of the 18 unrounded rational lower bounds exceeds its target by more than $0.005$.
+
+\step{What the short table gives.}
+We have $n\gg t(\ln t)^3$. For any fixed $a>0$, the inequality $n\gg t(\ln t)^a$ gives $t=O(n/(\ln n)^a)$ by separating $t<\sqrt n$ and $t\ge\sqrt n$. For $r\ge0.235n$ use $\eta=0.06$, and for $r\ge0.22n$ use $\eta=0.12$. The respective limiting bounds in (3) exceed $7$ and $3$, giving powers $2.194$ and $1.25$, respectively.
+
+\step{The five bounds in Theorem A.}
+Apply (11) afresh on a finer list of thresholds. The appendix gives the full rounding rule and two ways to check the calculation. With $\eta=1-4c$ and $\beta=1/(2\eta)$, the following entries suffice for $r\ge cn$.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\hline
+$c$ & Limit in (3) & $v$ & Admitted power & Power claimed\\ \hline
+0.22 & $242/75$ & 3 & 1.255111 & 1.25\\
+0.235 & $2209/300$ & 7 & 2.237628 & 2.23\\
+0.24 & $288/25$ & 11.5 & 3.115062 & 3.1\\
+0.2475 & $9801/200$ & 49 & 8.510111 & 8.5\\
+0.24975 & $998001/2000$ & 499 & 50.187485 & 50\\ \hline
+\end{tabular}
+\end{center}
+Each limit strictly exceeds $v$. Use one fixed $\beta$ for all predecessors within each application. These are asymptotic bounds in $n$. Section 10 treats $c>1/6$.
+
+\page{7. Choosing the thresholds for Theorem B}
+We now allow $\beta$ to grow. In Lemma 3 both the implied constants and the lower cutoff on $t$ depended on the list of thresholds. The next argument controls these quantities directly.
+
+\step{An analytic inequality.}
+Fix $0<c<1/2$ and choose $0<\tau\le1$ with $2c(1+\tau)<1$. For integers $i\ge2$ set $\Delta_i=c/\ln i$. There exist an integer $J_0\ge3$ and a number $\sigma>0$, depending only on $c,\tau$, such that for all integers $v>J\ge J_0$,
+\[
+     \Delta_v+\Gamma_\tau(v)
+                  \sum_{i=J+1}^{v-1}\frac{\Delta_i}{\ln(v/i)}
+                     \le 1-\sigma,                                   \tag{12}
+\]
+where $\Gamma_\tau(v)=-2\ln(1-(1+\tau)/v)$.
+
+\step{Proof.}
+We may start the sum at $2$ for an upper bound. The indices $i<v/2$ contribute $O(v/\ln v)$ since $\ln(v/i)\ge\ln2$, splitting the range at $\sqrt v$ to bound $\sum 1/\ln i$. For $i\ge v/2$ use $\ln(v/i)\ge(v-i)/v$ to obtain
+\[
+  \sum_{\lceil v/2\rceil\le i<v}
+            \frac{\Delta_i}{\ln(v/i)}
+    \le\frac{cv}{\ln(v/2)}\sum_{h=1}^{\lfloor v/2\rfloor}\frac1h
+    \le(c+o(1))v .
+\]
+Since $\Gamma_\tau(v)\sim 2(1+\tau)/v$ and $\Delta_v\to0$, (12) follows.\qedend
+
+\step{How slowly does the bound improve?}
+The estimates above give an upper bound $2c(1+\tau)+O_{c,\tau}(1/\ln v)$ for the left side of (12). The slack can be small when $c$ is close to $1/2$. No particular numerical cutoff for $\eta$ in Theorem B is claimed. The explicit powers at $\eta=0.01$ and $0.001$ come from the finite recurrence in Section 6.
+
+\step{Uniform setup.}
+For $1\le\beta\le L$, put
+\[
+ J=\max\{J_0,\lceil\ln(2+\beta)\rceil\},\quad
+ a_J=0,\quad a_v=\sum_{i=J+1}^{v}\Delta_i,\quad X=L/\beta .
+\]
+We will prove that there is a constant $C=C(c,\tau)>1$ such that for $X\ge C$, $t$ sufficiently large depending only on $c,\tau$, and every integer $J<v\le\beta$,
+\[
+                 \rho^2\ge v\quad\Longrightarrow\quad N\ge tX^{a_v}. \tag{13}
+\]
+The base $X$ absorbs all constants coming from the growing number of thresholds. In particular no constant from a previous inductive step will need to be multiplied into the conclusion.
+
+\page{8. The uniform induction}
+All implied constants in this section depend at most on $c,\tau$. Assume (13) for the smaller integers in range and let $\rho^2\ge v$. Each $i$ with $J<i<v$ supplies a scale $s_i=tX^{a_i}/2$ at which all principal matrices have squared norm at most $i$. Run (10) from $k=1$ in increasing order of $i$ for the following numbers of steps.
+\[
+  m_i=\left\lceil\frac{\Delta_i\ln X+\ln(1+1/(v-i))}
+                              {\ln(v/i)}\right\rceil.                 \tag{14}
+\]
+The stage multiplies its starting value by at most $X^{-\Delta_i}(v-i)/(v-i+1)$ and adds at most $16v X^{-a_i}/(v-i)$. The extra factor in the contraction is useful because the stages after $i$ multiply its error by at most
+\[
+    X^{-(a_{v-1}-a_i)}\prod_{j=i+1}^{v-1}\frac{v-j}{v-j+1}
+       =X^{-(a_{v-1}-a_i)}\frac{1}{v-i}.
+\]
+With $k=1+\sum m_i$, summing the errors and using (9) gives
+\[
+ H_k\le X^{-a_{v-1}}
+          \left(\frac{4e\beta}{v}+16v\sum_{h=1}^{\infty}h^{-2}\right).
+                                                                        \tag{15}
+\]
+This includes $v=J+1$, when there are no stages.
+
+\step{Cost in the eigenvalue bound.}
+The extra terms in (14) add at most $v\sum_{h\ge1}h^{-2}$ steps before rounding, using $\ln(v/i)\ge(v-i)/v$. The initial step and rounding cost at most $v$ more. Since $v\Gamma_\tau(v)=O_\tau(1)$, for $\alpha=1-(1+\tau)/v$ we have
+\[
+ \alpha^{2k}\gg_\tau X^{-\Gamma_\tau(v)
+                 \sum_{i=J+1}^{v-1}\Delta_i/\ln(v/i)} .
+\]
+Combining (7), (9), (12) and (15),
+\[
+ \frac Nt\gg_\tau
+   \frac{L X^{a_v-1+\sigma}}{(\beta/v+v)\ln(2+\beta/v)}
+                \gg_\tau X^{a_v+\sigma}.
+\]
+Indeed $\ln(2+\beta/v)\le v$ by the choice of $J$, and $\ln(2+x)\le 2x$ for $x\ge1$. These bound the two denominator terms by $\beta$ and $2\beta$, respectively. Taking $C$ large enough gives (13) for every step simultaneously.\qedend
+
+\page{9. Applying the uniform bound}
+Take $\beta=1/(2\eta)$ and $v=\lfloor (1-\eta)^2\beta\rfloor-1$. For sufficiently small $\eta$ we have $J<v\le\beta$. For both regimes of Theorem B we eventually have $X=2\eta\ln t\ge C$ as $t\to\infty$. The loss from the exponential factor in (3) is at most $2\beta^2/t=o(1)$ since $\beta\le L$. Thus $\|W\|^2\ge v$.
+
+As $\eta$ decreases, $v\sim\beta$ and $J=O_{c,\tau}(\ln(2+\beta))$. Hence
+\[
+     a_v=\sum_{i=J+1}^v\frac c{\ln i}
+        \sim\frac{cv}{\ln v}\sim\frac{c}{2\eta\ln(1/\eta)}.           \tag{16}
+\]
+For example, the first equivalence follows by discarding the terms up to $v/(\ln v)^2$ at a cost $O(v/(\ln v)^2)$ and using $\ln i\sim\ln v$ uniformly on the remaining terms.
+
+\step{Fixed fractions.}
+Given $\eps$, choose $c<1/2$ with $c/2>1/4-\eps$. Fix $\tau$ as in Section 7. For all sufficiently small fixed $\eta$, (16) gives $a_v\ge (1/4-\eps)/(\eta\ln(1/\eta))$. Apply (13) to the whole graph. Since $\beta$ is fixed, $n\ge t(L/\beta)^{a_v}$ gives the first assertion of Theorem B by the conversion in Section 6.
+
+\step{Varying fractions.}
+If $\eta\to0$ and $\eta\ln t\to\infty$, then (13) and (16) imply
+\[
+       \liminf \frac{\eta\ln(1/\eta)\ln(n/t)}{\ln(2\eta\ln t)}
+                    \ge c/2.
+\]
+This holds separately for every fixed $c<1/2$ with $c>0$. Taking the supremum proves (1).\qedend
+
+\step{Example.}
+For a fixed $0<\theta<1$ take $\eta=(\ln t)^{-\theta}$. Equation (1) gives
+\[
+       \ln(n/t)\ge
+            \left(\frac{1-\theta}{4\theta}-o(1)\right)(\ln t)^\theta .
+\]
+For slower decay, for instance $\eta=1/\ln\ln t$, the resulting bound is
+$\ln(n/t)\ge(1/4-o(1))(\ln\ln t)^2/\ln\ln\ln t$.
+
+\page{10. The range above one sixth}
+For completeness we give the unweighted argument for $r\ge cn$ with fixed $c>1/6$. It adapts the vertex sampling in [1, Section 4] by using the mass of a nonnegative unit eigenvector $z$ for $p=\|A/t\|$. Thus $p\ge2c$.
+
+Choose $k$ vertices independently and uniformly with replacement. Group the colours by their incidence patterns on this list. For each class $C$ let $U_C$ be the union of the neighbourhoods of the sampled vertices incident with the colours in $C$. Deleting $U_C$ costs at most $k$ edges of each colour in $C$, since a matching covering a sampled vertex covers only one of its neighbours. All discarded edges together give a matrix of Frobenius norm at most $\sqrt{2kt}$.
+
+The remaining graph of class $C$ has adjacency norm at most $(|C|+1)/2$. Indeed if its degree at a vertex is $d$, the corresponding row sum of the squared adjacency matrix is at most $d(|C|+1-d)$ by inducedness. Writing $\mu(U)=\sum_{y\in U}z_y^2$ and evaluating at $z$ gives
+\[
+ p\le\frac12\left(1-\sum_C\frac{|C|}t\mu(U_C)\right)
+                 +\frac{2^k}{2t}+\sqrt{2k/t}.
+\]
+Put $a=n/k$. A vertex $y$ has a sampled neighbour with probability at least $g_y/(g_y+a)$ since $(1-g_y/n)^k\le \exp(-g_y/a)$. Given success, the first such neighbour is uniform among its neighbours. If a uniform colour meets this neighbour, $y$ is deleted from its class. Therefore
+\[
+ \E\sum_C\frac{|C|}t\mu(U_C)\ge
+ \frac1t\sum_y z_y^2 \sum_{x\sim y}\frac{g_x}{g_y+a}
+                      \ge p-a/t .
+\]
+For the last step add $a$ to each numerator, at an overall cost at most $a/t$. The two terms per edge before division by $t$ then sum to at least $2z_x z_y$ by the arithmetic--geometric mean inequality. Consequently
+\[
+                 3p\le1+n/(kt)+2^k/t+2\sqrt{2k/t}.
+\]
+As $3p\ge6c>1$, taking $k=\lfloor(\log_2 t)/2\rfloor$ gives $n\gg_c t\ln t$ for large $t$. This completes Theorem A.\qedend
+
+\page{11. A uniform estimate in terms of graph order}
+The base $\ln t$ in (1) is convenient for the induction. We now combine it with the entropy method of the companion draft [2] to get a uniform bound involving only $n$ and the allowed deficit. We include all the details needed here.
+
+\step{Theorem C.}
+Write
+\[
+     \kappa=\frac{1}{4+24/\pi^2}=0.155479\ldots .
+\]
+For every $0<\eps<\kappa$ there are $\eta_0>0$ and $n_0$ such that for all $n\ge n_0$ and \emph{all} $0<\eta\le\eta_0$, if $r\ge(1-\eta)n/4$, then
+\[
+     \boxed{\quad t\le
+       \max\left\{5\ln n,\ \frac{n}{(\ln n)^{
+          (\kappa-\eps)/(\eta\ln(1/\eta))}}\right\}.\quad}            \tag{17}
+\]
+In particular the small-deficit cutoff is independent of $n$. For fixed small deficits Theorem B gives the better leading coefficient. The point of (17) is uniformity even when the second bound drops below one.
+
+\step{Entropy setup.}
+Use natural units of entropy. Take a uniform oriented edge $(U,V)$ with degrees $g,h$ at its ends. Write $T=t/2$, $\mu=2|E(G)|/n\ge T(1-\eta)$ and $s=t+1-g-h$. Then
+\[
+   \mu\le\E g=\E h\le T+1/2,\qquad
+   0\le\E s\le1+\eta t,\qquad \E(1/g)\le1/\mu .
+\]
+These follow from the degree second moment, $s\ge0$ and the size-biased law of $g$. Consequently for $\eta\le1/2$,
+\[
+    \E(g-T)^2\le t\E[(g-T)^2/g]
+         \le t(T+1/2-2T+T^2/\mu)=O(t(1+\eta t)).                   \tag{18}
+\]
+
+\step{Two implications.}
+We prove that along sequences with $\eta\to0^+$,
+\[
+\begin{aligned}
+ t\to\infty,\quad t\eta\to\infty
+    &\quad\Longrightarrow\quad \liminf\eta\ln(n/t)\ge \pi^2/24,\\
+ n\to\infty,\quad t\ge5\ln n
+    &\quad\Longrightarrow\quad \liminf\eta\ln n\ge 0.18 .
+\end{aligned}                                                        \tag{19}
+\]
+The second constant exceeds $\kappa$ and will cover the case of few colours.
+
+\page{12. Information from a list of colours}
+Condition on $g\ge a$ for some real $a>k$ and integer $k\ge1$, writing $p=\Prb(g\ge a)>0$ and $\E'$ for conditional expectation. All entropies on this page use the conditional law. Given $U$, order its neighbours uniformly as $Y_1,\ldots,Y_g$ and take $V=Y_g$. Let $X_i$ be the colour of $UY_i$, let $d=t-h$, and put $(b)_i=b(b-1)\cdots(b-i+1)$, with $(b)_0=1$.
+
+\step{Lemma 4.}
+In this experiment,
+\[
+  \ln n\ge \E'\ln(g-k)+\sum_{i=1}^k \ln(1+e^{u_i}),\qquad
+  u_i=\ln(\mu p)-\E'\ln\frac{(d)_i}{(g-1)_{i-1}} .                  \tag{20}
+\]
+
+\step{Proof.}
+Let $P=(X_1,\ldots,X_{i-1})$ and $A_i=H(X_1,\ldots,X_i\mid V)$, with $A_0=0$. The first $i$ colours are distinct and absent at $V$, so $A_i\le\E'\ln(d)_i$. Exchanging positions $i$ and $g$ shows that $(P,Y_i)$ and $(P,V)$ have the same law. The pair $(X_i,Y_i)$ determines $U$ and specifies a uniform oriented edge among $n\mu p$ choices. Thus $H(X_i\mid Y_i)\ge\ln(\mu p)$. Given that pair, $P$ is uniform among ordered samples of $i-1$ of the other $g-1$ colours. The chain rule gives
+\[
+ H(X_i\mid P,Y_i)\ge\ln(\mu p)+\E'\ln(g-1)_{i-1}-A_{i-1}.
+\]
+
+Use a fresh bit of bias $b$ to choose $Z=Y_i$ with probability $b$ and $Z=V$ otherwise. The bit is independent of $(P,Z)$ and is determined by $(X_i,Z)$, since $X_i$ occurs at $Y_i$ and is absent at $V$. With $H_2(b)=-b\ln b-(1-b)\ln(1-b)$ this gives
+\[
+ \begin{aligned}
+ H(X_i\mid P)&\ge H(X_i\mid P,Z)\\
+   &=H_2(b)+b H(X_i\mid P,Y_i)+(1-b)(A_i-A_{i-1}).
+ \end{aligned}
+\]
+Subtract $A_i-A_{i-1}$ to get $I(V;X_i\mid P)\ge H_2(b)+bu_i$. Maximising over $b$ gives $\ln(1+e^{u_i})$. Sum by the chain rule. Even given $U$ and the list, $V$ is uniform on $g-k$ remaining neighbours, so $H(V\mid X_1,\ldots,X_k)\ge\E'\ln(g-k)$. Now use $H(V)\le\ln n$.\qedend
+
+\page{13. Two ranges for the list length}
+Since $d=g-1+s$, the ratio inside the logarithm in (20) is
+\[
+                (g-i)\prod_{j=0}^{i-1}\left(1+\frac{s}{g-1-j}\right).
+\]
+We have $\E' g\le(T+1/2)/p$ and $\E's\le(1+t\eta)/p$. Jensen's inequality and $\ln(1+x)\le x$ give
+\[
+ u_i\ge\ln\frac{\mu p}{(T+1/2)/p-i}
+              -\frac{1+t\eta}{p}\sum_{j=0}^{i-1}\frac1{a-1-j}.       \tag{21}
+\]
+
+\step{First line of (19).}
+Take $a=T(1-\eta^{1/4})$ and $k=\lfloor K/(2\eta)\rfloor$ for fixed $K>0$. We have $k=o(T)$ and (18) gives $1-p=O(\sqrt\eta)$. Uniformly for $i\le k$ the first logarithm in (21) is $o(1)$ and the sum is $(1+o(1))i/T$. Thus $u_i\ge-2\eta i-o(1)$. Since $g-k\ge T/2$ under the conditioning for large $t$, (20) and a Riemann sum give
+\[
+    \liminf\eta\ln(n/t)\ge \frac12\int_0^K\ln(1+e^{-x})\,dx.
+\]
+Let $K\to\infty$. Integrating the logarithm series gives $\sum_{j\ge1}(-1)^{j-1}/j^2=\pi^2/12$ for the full integral, with summable integrated absolute values. This proves the first line.
+
+\step{Second line of (19).}
+If it fails, pass to a subsequence with $\eta\ln n\le0.18$. Keep the largest $\lceil5\ln n\rceil$ colours on the same vertices. The mean cannot decrease and each retained matching stays induced. Recompute degrees and rename the new colour count $t$, so $t\eta\le0.90+o(1)$. Set $a=T-T^{2/3}$ and $k=\lfloor(1-\xi)T\rfloor$ for fixed $0<\xi<1$. By (18), $p\to1$. The first logarithm and the sum in (21) both equal $-\ln(1-i/T)+o(1)$ uniformly for $i\le k$, by integral comparison for the sum. Hence $u_i\ge 0.90\ln(1-i/T)-o(1)$. Divide (20) by $T$ and let $\xi\downarrow0$ after taking limits. This gives
+\[
+ \frac25\ge\int_0^1\ln(1+x^{0.90})\,dx
+       \ge\sum_{j=1}^{10}\frac{(-1)^{j-1}}{j(1+0.90j)}>\frac25,
+\]
+where the even partial sum bounds the logarithm from below before integration. The sum is exactly $39895317201671/99652547966400$. This contradiction proves (19).\qedend
+
+\page{14. Combining the estimates}
+We prove the sequential form of Theorem C. With $t\ge5\ln n$, $n\to\infty$ and $\eta\to0^+$, set
+\[
+  M=\ln\ln n,\qquad D=\ln(1/\eta),\qquad
+  Z=\frac{\eta D\ln(n/t)}{M}.
+\]
+We claim that $\liminf Z\ge\kappa$. If (17) failed for some fixed $\eps$ and arbitrarily small cutoffs and large orders, taking $\eta\le1/j$, $n\ge j$ in counterexamples would give $Z<\kappa-\eps$, contradicting this claim.
+
+By (19), $\eta\ln n\ge0.18-o(1)$, hence $D\le M+O(1)$. Since $r\ge(1-\eta)n/4$ we have $t=O(n)$ by the edge count. Take a subsequence approaching the lower limit of $Z$. Passing to a further subsequence, take $\ln t/\ln n\to d\in[0,1]$ and $D/M\to\theta\in[0,1]$.
+
+\step{When $d=0$.}
+We have $\ln(n/t)\sim\ln n$. The function $x\ln(1/x)$ increases for $0<x<1/e$. Hence for any fixed $0<b<0.18$, eventually
+\[
+               Z\ge (1-o(1))b\frac{\ln((\ln n)/b)}{M}.
+\]
+This gives $\liminf Z\ge0.18>\kappa$.
+
+\step{When $d>0$.}
+Here $t=n^{d+o(1)}$ and $\eta\ln n\ge 0.18-o(1)$, so $\eta t\ge(0.18-o(1))t/\ln n\to\infty$. Thus (19) yields $\liminf Z\ge (\pi^2/24)\theta$. For $\theta<1$ we also have
+\[
+        \ln(2\eta\ln t)=M-D+O(1)=(1-\theta+o(1))M\to\infty .
+\]
+Equation (1) gives $\liminf Z\ge (1-\theta)/4$. This inequality holds also at $\theta=1$ by the entropy bound alone. Thus
+\[
+  \liminf Z\ \ge\
+     \max\left\{\frac{\pi^2\theta}{24},\frac{1-\theta}{4}\right\}
+     \ \ge\ \frac{1}{4+24/\pi^2}.
+\]
+The minimum occurs where the two linear functions agree. This proves Theorem C.\qedend
+
+\step{Quantifiers.}
+The two lower bounds apply to the same graph, so we may take their maximum. The constant in (17) is the outcome of this comparison and carries no optimality claim.
+
+\page{15. Scope and checks}
+\step{What changes at a fixed fraction?}
+The earlier unweighted argument [3] gave the power $7/4$ at $r=0.24n$ using a single bound on the norm of small subgraphs. Repeated use of that argument required a matching fraction closer to one quarter at each stage. In (2), a missing colour at both ends of an edge decreases its weight. Equation (4) makes a large weighted norm informative even if many colours have disappeared from the restriction.
+
+The induction proceeds through squared norms of principal matrices of one fixed weighted graph. Only the final application uses a lower bound on the total number of edges. No induction hypothesis on the average size of a restricted colour is needed.
+
+\step{Comparison near the threshold.}
+The entropy argument of [2, Sections 11--13], reproduced here for the needed range, gives a lower bound $(\pi^2/24-o(1))/\eta$ for $\ln(n/t)$ when $\eta=1-4r/n\to0^+$ and $t\eta\to\infty$. It can be stronger for rapidly shrinking $\eta$. The improvement from (1) over that expression tends to infinity when $\ln(1/\eta)=o(\ln\ln t)$. The proof of (17) uses the better of the two estimates.
+
+\step{Limitation of (11).}
+At a fixed $v$, all positive summands require $\ln(v/v_i)>\Gamma(v)$, or $v_i<v-2+1/v$. Thus each contributing predecessor is more than one unit below its successor. Since the gain in (11) is at most one above the largest contributing power, this recurrence alone yields bounded logarithmic powers at fixed $v$. Increasing the number of thresholds does not give a power saving in $n$.
+
+\step{Reproducibility.}
+The supplement includes both finite certificates for Section 6 and separate numerical diagnostics for Sections 1--4. The tests include irregular graphs, vertex restrictions that remove entire colours, the sampling estimates, and separate checks of the conditional information in Lemma 4. They do not certify the asymptotic proofs.
+
+\sect{References}
+{\small
+[1] J. Fox, H. Huang and B. Sudakov. \href{https://people.math.ethz.ch/~sudakovb/linear-induced-matchings.pdf}{\emph{On graphs decomposable into induced matchings of linear sizes}}. Bull. London Math. Soc. 49 (2017), 45--57. \href{https://doi.org/10.1112/blms.12005}{doi:10.1112/blms.12005}.
+
+[2] \emph{Induced matchings at and near a quarter}. Companion research draft, 12 December 2026. Sections 11--13 contain the entropy argument used here.
+
+[3] \emph{Spectral bounds for induced matchings of linear size}. Earlier research draft, 12 December 2026. This paper supersedes the v0.1 draft.
+}
+\page{Appendix. Checking the five fixed fractions}
+The only input from the graph is the strict inequality between the limit in (3) and the threshold $v$ in Section 6. For each fixed $\beta$, Lemma 3 applies to every finite prefix of the same list. Its implied constants may depend on the prefix. No assertion of uniformity over a growing list is needed here.
+
+\step{Certificate.}
+A row $(h,A)$ means that $v=h/200$ admits $a=A/10^6$. The first row is $(202,10^6)$, justified by the base case in Section 5. For each later row, let $(v_i,a_i)$ range over all earlier rows and $a_0=0$. Check that thresholds and powers increase strictly and
+\[
+    a < 1+\sum_i(a_i-a_{i-1})
+    \left(1-\frac{2\ln(v/(v-1))}{\ln(v/v_i)}\right)_+ .
+\]
+Induction proves admissibility. The file \texttt{grid.tsv} contains 3,972 rows including the base. The table on page 7 records five of them. The smaller 18-step calculation on that page is independent of this list.
+
+\step{Generating the list.}
+Visit $v=2.5,2.625,2.75,\ldots,499$ in steps of $1/8$. To enclose each logarithm, write its argument as $2^k y$ with $1<y\le2$. Use the Section 6 bounds on $y$ and $2$, add the intervals and round outwards to multiples of $10^{-15}$. Use upper minus lower endpoints for the difference $\ln v-\ln(v-1)$, and lower minus upper endpoints for $\ln v-\ln v_i$. The latter bounds are positive. Round each resulting positive-part weight down to a multiple of $10^{-12}$, calling it $w_i$. With $A_0=0$ set
+\[
+ A=10^6-1+\left\lfloor\sum_i(A_i-A_{i-1})w_i\right\rfloor.
+\]
+Append the row only when $A$ increases. The subtraction of one ensures a strict inequality even if every rounding is exact. The generator is \texttt{grid.py}.
+
+\step{Independent verification.}
+The verifier \texttt{check\_grid.py} reads the integers directly. For $1\le y\le2$ set $u=1-1/y$. It uses
+\[
+ 0\le \ln y-\sum_{j=1}^{56}\frac{u^j}{j}
+ \le\frac{u^{57}}{57(1-u)}\le \frac{2^{-56}}{57}.
+\]
+Each term is rounded down to a multiple of $10^{-18}$, with one unit per term added to the upper endpoint in addition to the tail bound. The verifier bounds $\ln(v/(v-1))$ directly. It rounds each nonnegative contribution down to a multiple of $10^{-15}$ and checks the strict inequality above for every row after the base. The smallest certified margin exceeds $10^{-6}$. Finally it checks the five full-graph thresholds and target powers by rational arithmetic.
+\end{document}

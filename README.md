@@ -2,6 +2,14 @@
 
 **AI-generated research draft for independent review · Spectral v0.3 · 13 December 2026**
 
+**How many induced matchings can a Ruzsa–Szemerédi graph have below the quarter threshold?**
+
+For an edge partition with mean matching size at least 0.24n, the proposed weighted spectral upper bound is O(n / (ln n)^3.1) on n vertices. Matching sizes can differ. The estimate does not give a fixed polynomial saving over n. The companion paper treats the threshold n/4.
+
+**Full proof text** · [Weighted-spectral.tex](Weighted-spectral.tex) ([plain text](https://raw.githubusercontent.com/breadslightlystale/induced-matchings-spectral/main/Weighted-spectral.tex))
+
+[Versioned release](https://github.com/breadslightlystale/induced-matchings-spectral/releases/tag/v0.3) · [Citation](CITATION.cff) · [Research index](https://github.com/breadslightlystale)
+
 [Paper](Weighted-spectral.pdf) · [One-page summary](Weighted-spectral-summary.pdf) · [Evidence](Weighted-spectral-supplement.zip) · [LaTeX and BibTeX](Weighted-spectral-source.zip)
 
 [Release notes](RELEASE-v0.3.md) · [References](CITATIONS.md) · [Questions and corrections](#questions-and-corrections)
@@ -63,3 +71,5 @@ This independent project is not an OpenAI publication. Model names imply no endo
 ## Reuse
 
 The project dedicates the original paper, summary, documentation, code and verification data to the public domain under [CC0 1.0 Universal](LICENSE), to the extent permitted by law. Commercial use, redistribution and modifications are welcome without permission or attribution. Third-party works, dependencies and embedded fonts retain their own terms.
+
+The linked TeX files are exact copies of the paper sources in the published archives. For a local build, use the complete source ZIP for the relevant paper. The checksums on this branch include the added files. For the original release, use the manifest at its tag.
